@@ -2,6 +2,7 @@ import express from "express";
 import authRoutes from "./routes/authRoutes.ts";
 import habitRoutes from "./routes/habitRoutes.ts";
 import userRoutes from "./routes/userRoutes.ts";
+import tagRoutes from "./routes/tagRoutes.ts";
 import helmet from "helmet";
 import cors from "cors";
 import morgan from "morgan";
@@ -37,9 +38,9 @@ app.get("/health", (req, res) => {
 });
 
 // Routes
-app.use("api/auth", authRoutes);
-app.use("api/habits", habitRoutes);
-app.use("api/users", userRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/habits", habitRoutes);
+app.use("/api/users", userRoutes);
 
 export { app };
 

@@ -1,4 +1,11 @@
 import { Router } from "express";
+import { z } from "zod";
+import { validateBody } from "../middlewares/validation.ts";
+
+//req.body validation middleware
+const createHabitSchema = z.object({
+    name: z.string().min(1),
+});
 
 const router = Router();
 
@@ -10,7 +17,7 @@ router.get("/:id",(req,res)=>{
     res.status(200).json({message:"get habit by id"});
 });
 
-router.post("/",(req,res)=>{
+router.post("/",validateBody(createHabitSchema),(req,res)=>{
     res.status(200).json({message:"create a new habit"});
 });
 
