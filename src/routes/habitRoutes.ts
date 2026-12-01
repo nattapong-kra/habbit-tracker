@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
-import { validateBody } from "../middlewares/validation.ts";
-import { validateParams } from "../middlewares/validation.ts";
+import { validateBody } from "../middleware/validation.ts";
+import { validateParams } from "../middleware/validation.ts";
 
 //req.body validation middleware
 const createHabitSchema = z.object({
