@@ -2,6 +2,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { validateBody } from "../middleware/validation.ts";
 import { validateParams } from "../middleware/validation.ts";
+import { authenticateToken } from "../middleware/auth.ts";
 
 //req.body validation middleware
 const createHabitSchema = z.object({
@@ -13,6 +14,8 @@ const completeParamsSchema = z.object({
 });
 
 const router = Router();
+
+router.use(authenticateToken);
 
 router.get("/", (req, res) => {
   res.status(200).json({ message: "get all habits" });
