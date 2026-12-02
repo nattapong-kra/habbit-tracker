@@ -7,6 +7,7 @@ import helmet from "helmet";
 import cors from "cors";
 import morgan from "morgan";
 import { isTest } from "../env.ts";
+import { errorHandler, notFound } from "./middleware/errorHandler.ts";
 
 const app = express();
 
@@ -41,6 +42,9 @@ app.get("/health", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/habits", habitRoutes);
 app.use("/api/users", userRoutes);
+
+app.use(notFound);
+app.use(errorHandler);
 
 export { app };
 
