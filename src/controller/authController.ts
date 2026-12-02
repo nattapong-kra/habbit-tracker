@@ -2,7 +2,7 @@ import type { Request, Response } from 'express'
 import { prisma } from '../db/connection.ts'
 import type { NewUser } from '../db/type.ts'
 import { hashPassword } from '../utils/passwords.ts'
-
+import { generateToken } from '../utils/jwt.ts'
 
 export const register = async (
   // Note : Type = Request<URL Params, ResBody, ReqBody>
