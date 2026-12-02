@@ -1,5 +1,6 @@
 import { pathToFileURL } from "node:url";
 import { prisma } from "./connection.ts";
+import { hashPassword } from "../utils/passwords.ts";
 
 const seed = async () => {
   console.log("🌱 Starting database seed...");
@@ -20,7 +21,7 @@ const seed = async () => {
         data: {
             email: 'demo@habittracker.com',
             username: 'demouser',
-            password: 'demo123',
+            password: await hashPassword('demo123'),
             firstName: 'Demo',
             lastName: 'User',
         },
